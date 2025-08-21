@@ -1,7 +1,18 @@
 public class Main {
     public static void main(String[] args){
-        System.out.println("This is my first time here.");
-        System.out.print("I'm so behind on this shit!");
+        //super = Refers to the parent class (subclass <- superclass)
+        //        Used in constructors and method overriding
+        //        Calls the parent constructor to initialize attributes
+
+        Person person = new Person("Tom", "Riddle");
+        Student student = new Student("Harry", "Potter", 3.25);
+        Employee employee = new Employee("Rubius", "Hagrid", 50000);
+
+        System.out.println(student.gpa);
+
+        student.showGPA();
+        employee.showSalary();
+
 
 
     }

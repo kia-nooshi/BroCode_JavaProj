@@ -1,8 +1,20 @@
 public class Main {
     public static void main(String[] args){
-        System.out.println("This is my first time here.");
-        System.out.print("I'm so behind on this shit!");
 
+        //Interface = A blueprint for a class that specifies a set of abstract methods
+        //            that implementing classes MUST define.
+        //            Supports multiple inheritance-like behavior
+
+
+        Rabbit rabbit = new Rabbit();
+        Hawk hawk = new Hawk();
+        Fish fish = new Fish();
+
+        hawk.hunt();
+        rabbit.flee();
+
+        fish.flee();
+        fish.hunt();
 
     }
 }

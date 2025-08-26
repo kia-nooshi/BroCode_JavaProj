@@ -1,7 +1,30 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args){
-        System.out.println("This is my first time here.");
-        System.out.print("I'm so behind on this shit!");
+
+        //Exception = An event that interrupts the normal flow of a program
+        //            (Dividing by zero, file not found, mismatch input type)
+        //            Surround any dangerous code with a try{} block
+        //            try{}, catch{}, finally{}
+
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Enter a number: ");
+            int number = scanner.nextInt();
+            System.out.println(number);
+        } catch (InputMismatchException e) {
+            System.out.println("That wasn't a number!");
+        } catch (ArithmeticException e) {
+            System.out.println("You Can't Divide By Zero!");
+        } catch (Exception e) {
+            //can catch all exceptions but it is not good practice
+            //use as safety net its better to catch and handle specific exceptions
+            System.out.println("Something went wrong");
+        } finally {
+            System.out.println("This always executes!");
+        }
+
 
 
     }

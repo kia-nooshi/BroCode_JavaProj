@@ -12,7 +12,7 @@ public class Main {
 
         String filePath = "/Users/kianooshnooshi/Desktop/test.txt";
 
-        //cant create a new buffered reader without passing through a reader
+        //cant create a new buffered reader without passing through a rea der
 
         try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){
             System.out.println("That file exists\n");

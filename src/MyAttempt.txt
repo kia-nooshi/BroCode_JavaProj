@@ -1,0 +1,106 @@
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+public class MyAttempt {
+
+    Random random = new Random();
+    Scanner scanner = new Scanner(System.in);
+    int wrongCount = 0;
+    String filePath = "src/test.txt";
+
+    ArrayList<String> words = new ArrayList<>();
+    try( BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+        String line;
+        while ((line = reader.readLine()) != null) {
+            words.add(line);
+        }
+    } catch (
+    FileNotFoundException e) {
+        System.out.println("Could not locate file");
+    } catch (
+    IOException e) {
+        System.out.println("Something went wrong");
+    }
+
+    int randomIndex = random.nextInt(words.size());
+    String randomWord = words.get(randomIndex);
+
+        while(wrongCount < 7) {
+        //System.out.println("Random word: " + randomWord);
+        int wordSize = randomWord.length();
+        System.out.print("Word: ");
+        for (int i = 0; i < wordSize; i++) {
+            System.out.print("- ");
+        }
+
+        System.out.print("\nGuess a letter: ");
+        String letter = scanner.nextLine();
+        if (randomWord.contains(letter)) {
+            System.out.println("Correct Guess");
+
+        } else {
+            System.out.println("Wrong guess!");
+            wrongCount += 1;
+            hangmanPicture(wrongCount);
+
+        }
+        if (wrongCount == 7) {
+            System.out.println("YOU LOSE!");
+            System.out.println("The Correct Word Was: " + randomWord);
+        }
+
+    }
+
+
+    static void hangmanPicture(int wrongCount){
+        switch (wrongCount) {
+            case 1 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+            }
+            case 2 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+            }
+            case 3 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+                System.out.println(" |       |");
+            }
+            case 4 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+                System.out.println(" |      /|");
+            }
+            case 5 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+                System.out.println(" |      /|\\");
+            }
+            case 6 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+                System.out.println(" |      /|\\");
+                System.out.println(" |      / ");
+            }
+            case 7 -> {
+                System.out.println("  _______");
+                System.out.println(" |       |");
+                System.out.println(" |       O");
+                System.out.println(" |      /|\\");
+                System.out.println(" |      / \\");
+            }
+            default -> System.out.println(" ");
+        }
+    }
+}

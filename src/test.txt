@@ -1,0 +1,6 @@
+library
+movie
+games
+sword
+computer
+watch

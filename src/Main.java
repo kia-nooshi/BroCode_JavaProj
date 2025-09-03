@@ -1,8 +1,33 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args){
-        System.out.println("This is my first time here.");
-        System.out.print("I'm so behind on this shit!");
 
+        //Enums = (Enumerations) A special kind of class that
+        //         represents a fixed set of constants
+        //         They improve code readability and are easy to maintain.
+        //         More efficient with switches when comparing Strings.
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a day of the week: ");
+        String response = scanner.nextLine().toUpperCase();
+
+        try {
+            Day day = Day.valueOf(response);
+
+            System.out.println(day);
+            System.out.println(day.getDayNumber());
+
+            switch (day) {
+                //with enums it is more efficient than a String
+                case MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY -> System.out.println("It is a weekday");
+                case SATURDAY -> System.out.println("It is the weekend");
+                case SUNDAY -> System.out.println("It is the Lord's day");
+
+            }
+        }catch(IllegalArgumentException e){
+            System.out.println("Please enter a valid day!");
+        }
 
     }
 }
